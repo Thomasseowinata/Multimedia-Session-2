@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum of Innovation: Age of Steam and Steel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Lora&display=swap" rel="stylesheet">
+    <style>
+        .header-section {
+            background-color: #F2E6D5;
+            border: 1px solid #D9CBAE;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-subtitle {
+            color: #8B6F5B;
+        }
+
+        .header-divider {
+            width: 6rem;
+            height: 0.25rem;
+            background-color: #4E3B31;
+            margin: 1rem auto 0 auto;
+            border-radius: 9999px;
+        }
+        .ornate-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48pt;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #000000;
+            margin-bottom: 1rem;
+        }
+
+        .text-block {
+            font-family: 'Lora', serif;
+            font-size: 16pt;
+            font-weight: 400;
+            letter-spacing: normal;
+            line-height: 1.5;
+            color: #000000;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .text-block a {
+            color: #1a56db;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .text-block a:hover {
+            color: #1e429f;
+        }
+
+        .link-video {
+            background-color: #fef3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .link-page {
+            background-color: #dbeafe;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .link-image {
+            background-color: #f0f9ff;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .nav-container {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        .nav-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+
+        .nav-link {
+            display: inline-block;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: #1a56db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #1e429f;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .image-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .image-card p {
+            padding: 1rem;
+            font-family: 'Lora', serif;
+            font-size: 0.9rem;
+            color: #4b5563;
+            background-color: white;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #7d7d7d;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #4E3B31;
+        }
+        
+        .timeline-year {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #7d7d7d;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content {
+            font-family: 'Lora', serif;
+            color: #4b5563;
+        }
+        
+        .quote-section {
+            background-color: #f8fafc;
+            border-left: 4px solid #4b4b4b;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .quote-text {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+        
+        .quote-author {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        @media (max-width: 768px) {
+            .ornate-title {
+                font-size: 2rem;
+            }
+            
+            .text-block {
+                font-size: 1rem;
+            }
+            
+            .nav-link {
+                display: block;
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-image {
+                height: 250px;
+            }
+        }
+
+        .hypermedia-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .hypermedia-content {
+            font-family: 'Lora', serif;
+            font-size: 16pt;
+            font-weight: 400;
+            letter-spacing: normal;
+            line-height: 1.5;
+            color: #000000;
+        }
+
+        .hypermedia-content a {
+            color: #3498db;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            padding-bottom: 2px;
+            font-weight: 500;
+        }
+
+        .hypermedia-content a:hover {
+            color: #194f73;
+            border-bottom-color: #194d70;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .media-card {
+            background: #e7ded2;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #c7b8a4;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #6b4a3a, #4e3b31);
+            transform: scaleX(0);   
+            transition: transform 0.4s ease;
+        }
+
+        .media-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .media-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(40, 30, 20, 0.25);
+            border-color: #4e3b31;
+        }
+
+        .media-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3em;
+            color: #3a2e28;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .media-card p {
+            font-family: 'Lora', serif;
+            font-size: 0.95em;
+            color: #4b3f38;
+            line-height: 1.6;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 20px;
+            opacity: 0.85;
+            color: #4e3b31;
+            transition: all 0.3s ease;
+        }
+
+        .media-card:hover .icon {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container max-w-6xl mx-auto bg-white shadow-xl p-4 sm:p-8 mt-4 rounded-lg border border-gray-200">
+
+        <header class="header-section text-center">
+            <h1 class="ornate-title">The Age of Steam and Steel</h1>
+
+            <p class="text-xl font-lora mt-2 header-subtitle">
+                (1850 - 1920)
+            </p>
+
+            <div class="header-divider"></div>
+        </header>
+
+        
+        <img src="image2.png" alt="Industrial Revolution machinery" class="hero-image">
+        
+        <div class="hypermedia-container">
+            <div class="hypermedia-content">
+                A crucial period of technological growth occurred between the years 1850 and 1920. This era saw the perfection of the 
+                <a href="#def-bessemer">Bessemer Process</a> which finally made large-scale steel production inexpensive and efficient. Before this advancement, 
+                iron was the primary building material, but steel's greater strength-to-weight ratio allowed for the construction of taller structures and more powerful machines. 
+                The Bessemer process involved blowing air through molten pig iron to remove impurities and it revolutionized manufacturing. This industrial momentum also led to innovations in transportation. 
+                The use of coal as a primary fuel source propelled these factories and vehicles, though it also created a heavy environmental toll. It is important to remember that all this progress was built 
+                on the backs of a growing industrial <a href="#def-labor">labor force</a> and their families. 
+                The final technological leap of the period was the widespread adoption of electricity, moving industry beyond steam power.
+            </div>
+
+            <div class="media-grid">
+                <div class="media-card" onclick="location.href='#video-trains'">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <h3>Early Train Models</h3>
+                    <p>Watch how locomotives reduced travel time across the continent</p>
+                </div>
+
+                <div class="media-card" onclick="location.href='#gallery-lights'">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <h3>Electric Lights Gallery</h3>
+                    <p>See the first electric lights illuminate city streets</p>
+                </div>
+
+                <div class="media-card" onclick="location.href='#conditions-page'">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <h3>Factory Conditions</h3>
+                    <p>Explore the working environment of industrial laborers</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-block">
+            
+            <div class="quote-section">
+                <p class="quote-text">"The Age of Steam and Steel transformed not just industry, but society itself, reshaping how people lived, worked, and connected with one another."</p>
+                <p class="quote-author">— Dr. Eleanor Vance, Industrial Historian</p>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <h2 class="font-montserrat text-2xl font-bold mb-4">Technological Advances</h2>
+                    <div class="image-card">
+                        <img src="image1.png" alt="Steam engine machinery">
+                        <p>The Bessemer converter revolutionized steel production, making it affordable for large-scale construction.</p>
+                    </div>
+                    
+                    <div class="image-card">
+                        <img src="image3.png" alt="Early electric lighting">
+                        <p>The first electric lights transformed urban life, extending productive hours and improving safety.</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h2 class="font-montserrat text-2xl font-bold mb-4">Key Timeline</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">1856</div>
+                            <div class="timeline-content">Henry Bessemer patents the Bessemer process for mass steel production</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1869</div>
+                            <div class="timeline-content">Completion of the First Transcontinental Railroad in the United States</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1879</div>
+                            <div class="timeline-content">Thomas Edison demonstrates the first practical incandescent light bulb</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1885</div>
+                            <div class="timeline-content">The Home Insurance Building in Chicago becomes the world's first skyscraper</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1903</div>
+                            <div class="timeline-content">The Wright brothers achieve the first powered flight</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="mb-6">
+                This immense output transformed global economies, creating the modern industrial world. However, the rapidity of change often masked deep social inequalities. The relentless pursuit of efficiency prioritized machinery over human welfare, leading to long working hours and dangerous factory environments. The shift from rural life to crowded urban centers also placed enormous strain on public services.
+            </p>
+            
+            <p class="mb-6">
+                The shift from steam to electricity represented a profound change in how power was generated and distributed. While the internal combustion engine was still developing, the convenience and efficiency of electric lighting, motors, and streetcars fundamentally reshaped city life and set the stage for the next century of innovation.
+            </p>
+        </div>
+
+        <div class="nav-container">
+            <div class="mt-12">
+                <h2 class="nav-title text-center mb-6">Explore Related Exhibits</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <a href="#exhibit-1" class="block bg-white rounded-xl shadow-md hover:shadow-xl transition overflow-hidden border border-gray-200">
+                        <img src="image1.png" alt="Bessemer Process" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-montserrat text-xl font-bold mb-2">Bessemer Process</h3>
+                            <p class="font-lora text-sm text-gray-600">
+                                Explore how mass steel production began and reshaped industry.
+                            </p>
+                        </div>
+                    </a>
+
+                    <a href="#exhibit-2" class="block bg-white rounded-xl shadow-md hover:shadow-xl transition overflow-hidden border border-gray-200">
+                        <img src="image4.png" alt="Early Train Models" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-montserrat text-xl font-bold mb-2">Early Train Models</h3>
+                            <p class="font-lora text-sm text-gray-600">
+                                Discover the locomotives that revolutionized long-distance travel.
+                            </p>
+                        </div>
+                    </a>
+
+                    <a href="#exhibit-3" class="block bg-white rounded-xl shadow-md hover:shadow-xl transition overflow-hidden border border-gray-200">
+                        <img src="image5.png" alt="Factory Conditions" class="w-full h-40 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-montserrat text-xl font-bold mb-2">Factory Conditions</h3>
+                            <p class="font-lora text-sm text-gray-600">
+                                Learn about worker life, labor struggles, and industrial risks.
+                            </p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-8 pt-4 border-t border-gray-200 text-center text-sm text-gray-500">
+            Museum of Innovation &copy; 2023 | Age of Steam and Steel Exhibition
+        </footer>
+    </div>
+</body>
+</html>
